@@ -1,0 +1,93 @@
+{% extends "attendance/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex align-items-center">
+                    <h4 class="card-title">Theo Dõi Sự Kiện Điểm Danh Thư Viện</h4>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="attendance-table" class="display table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th style="text-align: center;">STT</th>
+                                <th style="text-align: center;">Mã Sinh Viên</th>
+                                <th style="text-align: center;">Thời Gian Check-in</th>
+                                <th style="text-align: center;">Thời Gian Check-out</th>
+                                <th style="text-align: center;">Giờ Tích Lũy</th>
+                                <th style="text-align: center;">Loại Sự Kiện</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block js %}
+<script>
+    console.log("Block JS Rendered ✅");
+
+    function connectWebSocket() {
+        const ws_scheme = window.location.protocol === "https:" ? "wss" : "ws";
+        const attendanceSocket = new WebSocket(
+            ws_scheme + '://' + window.location.host + '/ws/attendance/'
+        );
+
+        attendanceSocket.onopen = function () {
+            console.log("✅ WebSocket connected");
+        };
+
+        attendanceSocket.onmessage = function (event) {
+            const payload = JSON.parse(event.data);
+            console.log("📥 WS received:", payload);
+
+            // unwrap
+            const data = payload || {};
+
+            const student_code = data.student_code || "";
+            const checkin_time = data.checkin_time || "";
+            const checkout_time = data.checkout_time || "";
+            const duration_minutes = data.duration_minutes || "";
+            const eventType = data.event || "";
+
+            const tbody = document.getElementById("attendance-body");
+            const rowCount = tbody.rows.length + 1;
+            const row = tbody.insertRow();
+
+            row.innerHTML = `
+                <td style="text-align: center;">${rowCount}</td>
+                <td style="text-align: center;">${student_code}</td>
+                <td style="text-align: center;">${checkin_time}</td>
+                <td style="text-align: center;">${checkout_time || "-"}</td>
+                <td style="text-align: center;">${duration_minutes || "-"}</td>
+                <td style="text-align: center;">${eventType}</td>
+            `;
+        };
+
+        attendanceSocket.onclose = function () {
+            console.warn("⚠️ WebSocket closed. Reconnecting in 5s...");
+            setTimeout(connectWebSocket, 5000);
+        };
+
+        attendanceSocket.onerror = function (error) {
+            console.error("❌ WebSocket error:", error);
+            attendanceSocket.close();
+        };
+    }
+
+    // Khởi tạo kết nối
+    connectWebSocket();
+</script>
+{% endblock %}

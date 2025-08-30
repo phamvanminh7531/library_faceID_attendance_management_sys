@@ -1,0 +1,209 @@
+{% extends "attendance/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex align-items-center">
+                    <h4 class="card-title">Theo Dõi Sự Kiện Điểm Danh Thư Viện</h4>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="attendance-table" class="display table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th style="text-align: center;">STT</th>
+                                <th style="text-align: center;">Họ và tên</th>
+                                <th style="text-align: center;">Mã Sinh Viên</th>
+                                <th style="text-align: center;">Check-in</th>
+                                <th style="text-align: center;">Check-out</th>
+                                <th style="text-align: center;">Duration</th>
+                                <th style="text-align: center;">Confidence</th>
+                                <th style="text-align: center;">Liveness</th>
+                                <th style="text-align: center;">Is Live</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-body">
+                        <tbody id="attendance-body">
+                            <tr>
+                                <td style="text-align: center;">1</td>
+                                <td>Nguyễn Văn A</td>
+                                <td>SV001</td>
+                                <td style="text-align: center;">08:05</td>
+                                <td style="text-align: center;">10:15</td>
+                                <td style="text-align: center;">2h 10m</td>
+                                <td style="text-align: center;">98%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">2</td>
+                                <td>Trần Thị B</td>
+                                <td>SV002</td>
+                                <td style="text-align: center;">08:10</td>
+                                <td style="text-align: center;">09:55</td>
+                                <td style="text-align: center;">1h 45m</td>
+                                <td style="text-align: center;">95%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">3</td>
+                                <td>Lê Văn C</td>
+                                <td>SV003</td>
+                                <td style="text-align: center;">07:55</td>
+                                <td style="text-align: center;">09:25</td>
+                                <td style="text-align: center;">1h 30m</td>
+                                <td style="text-align: center;">92%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">4</td>
+                                <td>Phạm Thị D</td>
+                                <td>SV004</td>
+                                <td style="text-align: center;">08:20</td>
+                                <td style="text-align: center;">09:40</td>
+                                <td style="text-align: center;">1h 20m</td>
+                                <td style="text-align: center;">90%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">5</td>
+                                <td>Đỗ Văn E</td>
+                                <td>SV005</td>
+                                <td style="text-align: center;">08:00</td>
+                                <td style="text-align: center;">10:00</td>
+                                <td style="text-align: center;">2h 00m</td>
+                                <td style="text-align: center;">97%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">6</td>
+                                <td>Nguyễn Văn F</td>
+                                <td>SV006</td>
+                                <td style="text-align: center;">08:15</td>
+                                <td style="text-align: center;">09:30</td>
+                                <td style="text-align: center;">1h 15m</td>
+                                <td style="text-align: center;">88%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">7</td>
+                                <td>Trần Thị G</td>
+                                <td>SV007</td>
+                                <td style="text-align: center;">08:25</td>
+                                <td style="text-align: center;">09:50</td>
+                                <td style="text-align: center;">1h 25m</td>
+                                <td style="text-align: center;">93%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">8</td>
+                                <td>Phạm Văn H</td>
+                                <td>SV008</td>
+                                <td style="text-align: center;">08:30</td>
+                                <td style="text-align: center;">10:10</td>
+                                <td style="text-align: center;">1h 40m</td>
+                                <td style="text-align: center;">89%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">9</td>
+                                <td>Lê Thị I</td>
+                                <td>SV009</td>
+                                <td style="text-align: center;">08:05</td>
+                                <td style="text-align: center;">09:35</td>
+                                <td style="text-align: center;">1h 30m</td>
+                                <td style="text-align: center;">91%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">10</td>
+                                <td>Nguyễn Văn K</td>
+                                <td>SV010</td>
+                                <td style="text-align: center;">08:40</td>
+                                <td style="text-align: center;">09:50</td>
+                                <td style="text-align: center;">1h 10m</td>
+                                <td style="text-align: center;">87%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">11</td>
+                                <td>Trần Thị L</td>
+                                <td>SV011</td>
+                                <td style="text-align: center;">08:10</td>
+                                <td style="text-align: center;">10:30</td>
+                                <td style="text-align: center;">2h 20m</td>
+                                <td style="text-align: center;">96%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">12</td>
+                                <td>Đỗ Văn M</td>
+                                <td>SV012</td>
+                                <td style="text-align: center;">08:50</td>
+                                <td style="text-align: center;">09:45</td>
+                                <td style="text-align: center;">55m</td>
+                                <td style="text-align: center;">85%</td>
+                                <td style="text-align: center;">Pass</td>
+                                <td style="text-align: center;">True</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">13</td>
+                                <td>Nguyễn Văn N</td>
+                                <td>SV013</td>
+                                <td style="text-align: center;">09:00</td>
+                                <td style="text-align: center;">10:15</td>
+                                <td style="text-align: center;">1h 15m</td>
+                                <td style="text-align: center;">84%</td>
+                                <td style="text-align: center;">Warning</td>
+                                <td style="text-align: center;">False</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">14</td>
+                                <td>Lê Thị O</td>
+                                <td>SV014</td>
+                                <td style="text-align: center;">08:35</td>
+                                <td style="text-align: center;">09:20</td>
+                                <td style="text-align: center;">45m</td>
+                                <td style="text-align: center;">83%</td>
+                                <td style="text-align: center;">Warning</td>
+                                <td style="text-align: center;">False</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">15</td>
+                                <td>Phạm Văn P</td>
+                                <td>SV015</td>
+                                <td style="text-align: center;">08:45</td>
+                                <td style="text-align: center;">09:40</td>
+                                <td style="text-align: center;">55m</td>
+                                <td style="text-align: center;">82%</td>
+                                <td style="text-align: center;">Warning</td>
+                                <td style="text-align: center;">False</td>
+                            </tr>
+                        </tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+{% endblock %}

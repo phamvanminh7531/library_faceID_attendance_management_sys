@@ -1,0 +1,10 @@
+opencv-python
+insightface
+numpy
+onnxruntime
+faiss-cpu
+numpy
+streamlit
+streamlit-webrtc
+fastapi
+uvicorn
