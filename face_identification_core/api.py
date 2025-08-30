@@ -10,7 +10,10 @@ from utils import (
     load_index_and_labels,
     identify_face_from_embedding,
 )
+from datetime import datetime
+import redis
 from PAD_core import LivenessDetector  # ← Thêm vào
+
 
 app = FastAPI()
 
@@ -19,6 +22,14 @@ face_app = FaceAnalysis(name="buffalo_l", providers=["CPUExecutionProvider"])
 face_app.prepare(ctx_id=0)
 initialize_empty_faiss_index()
 pad_detector = LivenessDetector("cdcn_pp.onnx")  # ← Thêm vào
+
+# Cấu hình Redis
+HOST = 'localhost'
+PORT = 6379
+STREAM_KEY = 'attendance_events'
+
+# Kết nối Redis
+r = redis.Redis(host=HOST, port=PORT, decode_responses=True)
 
 
 def read_image_from_upload(file: UploadFile):
@@ -64,7 +75,7 @@ async def recognize_face(
             "label": None,
             "confidence": 0.0,
             "liveness_score": round(liveness_score, 3),
-            "is_live": False,
+            "is_live": 0,
             "message": "Liveness check failed. Possibly a spoofed face."
         })
 
@@ -75,14 +86,31 @@ async def recognize_face(
     index, labels = load_index_and_labels()
     label, score = identify_face_from_embedding(embedding, index, labels)
 
-    return JSONResponse({
-        "label": label,
+    event = {
+        "student_code": label,
+        "timestamp": datetime.now().timestamp(),
         "confidence": round(score, 4),
         "liveness_score": round(liveness_score, 3),
-        "is_live": True
-    })
+        "is_live": 1
+    }
+
+    r.xadd(STREAM_KEY, event)
+
+    return JSONResponse(event)
 
 
 @app.get("/")
 def root():
     return {"message": "Face Recognition + Liveness Detection API is running."}
+
+
+
+
+
+
+
+
+
+
+
+
